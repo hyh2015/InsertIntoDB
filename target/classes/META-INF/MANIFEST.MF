@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Class-Path: h2_driver.jar guava-22.0.jar druid-1.1.10.jar commons-io-2
+ .4.jar disruptor-3.3.4.jar log4j-api-2.11.0.jar slf4j-api-1.7.10.jar 
+ log4j-core-2.11.0.jar ojdbc7-12.1.0.2.0.jar commons-lang3-3.3.2.jar h
+ gjdbc-6.1.1.build14.jar log4j-1.2-api-2.11.0.jar log4j-slf4j-impl-2.1
+ 1.0.jar VastbaseG100_jdbc_2.2p_2022032817.jar
+Main-Class: com.s1.l2o.Start
+
