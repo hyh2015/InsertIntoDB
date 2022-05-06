@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.s1.l2hg.L2HG;
 import com.s1.l2hm.L2HM;
 import com.s1.l2vd.L2VD;
+import com.s1.l2vd.L2VDByCopy;
 import com.s1.utils.L2OConfig;
 import com.s1.utils.PropertiesUtil;
 import com.s1.utils.TimeRecord;
@@ -43,7 +44,7 @@ public class L2OServer {
             File[] allFiles = file.listFiles();
 
             ArrayList<File> files = new ArrayList<>();
-            for (File matchFile: allFiles) {
+            for (File matchFile : allFiles) {
                 if (matchFile.isFile() && matchFile.getName().startsWith(PropertiesUtil.FILE_PREFIX)) {
                     files.add(matchFile);
                 }
@@ -56,21 +57,14 @@ public class L2OServer {
                 }
 
             } else {
-                for (File matchFile: files) {
+                for (File matchFile : files) {
 
                     if (matchFile.isFile()) {
 
                         startRun(executorService, matchFile);
 
                     }
-            }
-
-
-
-
-
-//                    startRun(executorService, files[i], config);
-
+                }
             }
         }
 
@@ -85,21 +79,8 @@ public class L2OServer {
                 int fileNum = TimeRecord.getInstance().getFileRecord().size();
                 long countTime = TimeRecord.getInstance().getCountTime();
                 long convert = TimeUnit.SECONDS.convert(countTime, TimeUnit.MILLISECONDS);
-                LOG.info(String.format("insert [%s]files cost [%s]seconds, avgTime [%s]seconds", fileNum, convert, convert/(fileNum + 0.0)));
+                LOG.info(String.format("insert [%s]files cost [%s]seconds, avgTime [%s]seconds", fileNum, convert, convert / (fileNum + 0.0)));
                 LOG.info(String.format("cost time include transforTime is [%s] seconds", time));
-
-//                try {
-//                    Process process = Runtime.getRuntime().exec("bash /home/tens/test_12db/bin/killtableMigration.sh");
-//                    int code = process.waitFor();
-//                    if (code != 0) {
-//                        LOG.error("failed execute shell command!");
-//                    }
-//                } catch (IOException e) {
-//                    e.printStackTrace();
-//                } catch (InterruptedException e) {
-//                    e.printStackTrace();
-//                }
-
             }
         }
     }
@@ -115,7 +96,8 @@ public class L2OServer {
             } else if ("vastdata".equalsIgnoreCase(PropertiesUtil.DB_TYPE)) {
                 LOG.info("Insert by VASTDATA_BULKLOAD!");
                 executorService.execute(() -> {
-                    new L2VD().startWriteWithVastDataBulkload(file);
+                    new L2VDByCopy().startWriteWithVastDataCooyIn(file);
+//                    new L2VD().startWriteWithVastDataBulkload(file);
                 });
             }
 
@@ -145,5 +127,6 @@ public class L2OServer {
         private static L2OServer instance = new L2OServer();
     }
 
-    private L2OServer(){}
+    private L2OServer() {
+    }
 }
