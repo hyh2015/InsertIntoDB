@@ -3,7 +3,6 @@ package com.s1.l2hg;
 import com.highgo.jdbc.PGConnection;
 import com.highgo.jdbc.bulkload.BulkloadManager;
 import com.s1.utils.DBUtil;
-import com.s1.utils.FileReader;
 import com.s1.utils.PropertiesUtil;
 import com.s1.utils.TimeRecord;
 import org.apache.commons.io.IOUtils;
@@ -11,7 +10,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.*;
-import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.SQLException;
