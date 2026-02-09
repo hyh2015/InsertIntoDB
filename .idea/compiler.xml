@@ -9,8 +9,5 @@
         <module name="InsertIntoOracle" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="InsertIntoOracle" target="8" />
-    </bytecodeTargetLevel>
   </component>
 </project>

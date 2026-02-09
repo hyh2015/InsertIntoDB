@@ -2,7 +2,10 @@ package com.s1.l2o;
 
 import com.google.common.collect.Lists;
 import com.s1.l2hg.L2HG;
+import com.s1.l2hg.L2HGByCopy;
 import com.s1.l2hm.L2HM;
+import com.s1.l2kb.L2KingBaseByCopy;
+import com.s1.l2pg.L2PGByCopy;
 import com.s1.l2vd.L2VD;
 import com.s1.l2vd.L2VDByCopy;
 import com.s1.utils.L2OConfig;
@@ -89,15 +92,26 @@ public class L2OServer {
 
         if (PropertiesUtil.IS_BULK_LOAD) {
             if ("highgo".equalsIgnoreCase(PropertiesUtil.DB_TYPE)) {
-                LOG.info("Insert by HIGHGO_BULKLOAD!");
+                LOG.info("Insert by HIGHGO_COPY!");
                 executorService.execute(() -> {
-                    new L2HG().startWriteWithHighgoBulkload(file);
+                    new L2HGByCopy().startWriteWithVastDataCopyIn(file);
+//                    new L2HG().startWriteWithHighgoBulkload(file);
                 });
             } else if ("vastdata".equalsIgnoreCase(PropertiesUtil.DB_TYPE)) {
-                LOG.info("Insert by VASTDATA_BULKLOAD!");
+                LOG.info("Insert by VASTDATA_COPY!");
                 executorService.execute(() -> {
-                    new L2VDByCopy().startWriteWithVastDataCooyIn(file);
+                    new L2VDByCopy().startWriteWithVastDataCopyIn(file);
 //                    new L2VD().startWriteWithVastDataBulkload(file);
+                });
+            } else if ("pgdb".equalsIgnoreCase(PropertiesUtil.DB_TYPE) || "ivory".equalsIgnoreCase(PropertiesUtil.DB_TYPE)) {
+                LOG.info("Insert by "+PropertiesUtil.DB_TYPE.toUpperCase()+"_COPY!");
+                executorService.execute(() -> {
+                    new L2PGByCopy().startWriteWithVastDataCopyIn(file);
+                });
+            } else if ("kingbase".equalsIgnoreCase(PropertiesUtil.DB_TYPE) || "ivory".equalsIgnoreCase(PropertiesUtil.DB_TYPE)) {
+                LOG.info("Insert by KINGBASE_COPY!");
+                executorService.execute(() -> {
+                    new L2KingBaseByCopy().startWriteWithVastDataCopyIn(file);
                 });
             }
 

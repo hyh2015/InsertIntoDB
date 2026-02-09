@@ -6,7 +6,6 @@ import com.s1.utils.PropertiesUtil;
 import com.s1.utils.TimeRecord;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.time.DateUtils;
-import org.postgresql.PGConnection;
 import org.postgresql.bulkload.BulkloadManager;
 import org.postgresql.bulkload.BulkloadProperties;
 import org.slf4j.Logger;
@@ -24,7 +23,7 @@ public class L2VD {
 
     private long insertTime = 0L;
 
-    public void startWriteWithVastDataBulkload(File file) {
+    /*public void startWriteWithVastDataBulkload(File file) {
         long record = 0L;
         Connection connection = null;
         BufferedReader br = null;
@@ -82,7 +81,7 @@ public class L2VD {
                 }
             }
         }
-    }
+    }*/
 
     private void doBulkload(org.postgresql.bulkload.BulkloadManager bulkloadAPI, String line) throws
             IOException, SQLException {

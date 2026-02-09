@@ -19,7 +19,7 @@ public class L2VDByCopy {
 
     private long insertTime = 0L;
 
-    public void startWriteWithVastDataCooyIn(File file) {
+    public void startWriteWithVastDataCopyIn(File file) {
         long record = 0L;
         Connection connection = null;
         BufferedReader br = null;

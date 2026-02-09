@@ -51,20 +51,6 @@ public class L2HG {
 
             }
 
-//            FileInputStream aFile = new FileInputStream(file);
-//            FileChannel channel = aFile.getChannel();
-//            FileReader fileReader = new FileReader(channel, "utf-8", 4 * 1024);
-//
-//            while ((line = fileReader.readline()) != null) {
-//                record++;
-//                buffer.append(line).append("\n");
-//                if (record % 100000 == 0) {
-//                    doBulkload(bulkloadAPI, buffer);
-//                    buffer.delete(0, buffer.length());
-//                }
-//            }
-//
-//            fileReader.close();
 
             if (buffer.length() != 0) {
                 doBulkload(bulkloadAPI, buffer);

@@ -1,0 +1,11 @@
+<component name="ArtifactManager">
+  <artifact name="InsertIntoOracle:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/InsertIntoOracle_jar</output-path>
+    <root id="root">
+      <element id="archive" name="InsertIntoOracle.jar">
+        <element id="module-output" name="InsertIntoOracle" />
+      </element>
+      <element id="library" level="project" name="lib_InsertInto" />
+    </root>
+  </artifact>
+</component>
